@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Thư mời Kỉ Yếu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<style>
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+  color: #333;
+}
+
+.container {
+  max-width: 800px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+.invite-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.banner-box {
+  width: 100%;
+  height: 280px;
+  background: #f3f3f3;
+  border-radius: 14px;
+  margin-bottom: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.banner-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+h1 {
+  text-align: center;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 18px;
+  margin-bottom: 30px;
+  color: #666;
+}
+
+.info {
+  line-height: 1.8;
+  font-size: 17px;
+  margin-bottom: 40px;
+}
+
+.invite-form {
+  margin-top: 40px;
+  border-top: 2px dashed #ddd;
+  padding-top: 30px;
+}
+
+.invite-form input,
+.invite-form select,
+.invite-form textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+}
+
+.invite-form button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: #ff6f91;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.invite-form button:hover {
+  background: #ff4f78;
+}
+
+.msg-body {
+  background: #f9f9f9;
+  resize: none;
+}
+
+#rsvp-alert {
+  display: none;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 10px;
+  font-weight: bold;
+  background: #d1fae5;
+  color: #065f46;
+  text-align: center;
+}
+
+/* CẢM ƠN */
+.thankyou {
+  margin-top: 50px;
+  padding: 30px;
+  background: #fff7fb;
+  border-radius: 14px;
+  text-align: center;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.thankyou h3 {
+  color: #ff6f91;
+  margin-bottom: 15px;
+}
+
+footer {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 14px;
+  color: #555;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="invite-card">
+
+    <div class="banner-box">
+      <img src="https://sf-static.upanhlaylink.com/img/image_20260127ccedf07afa0b985563334e6592631cf7.jpg" alt="Ảnh kỉ yếu">
+    </div>
+
+    <h1>🎓 THƯ MỜI KỈ YẾU 🎓</h1>
+    <div class="subtitle">Lưu giữ thanh xuân – Ghi dấu một thời</div>
+
+    <div class="info">
+      📅 <b>Thời gian:</b> Chủ Nhật, 01/02/2026 (10h30 – 11h30)<br>
+      📍 <b>Địa điểm:</b> Sân trường THPT Bắc Thăng Long<br>
+      📞 <b>Liên hệ:</b> 0335319428<br><br>
+      <center>
+        <h3>Mong bạn sẽ có mặt để cùng nhau lưu lại những khoảnh khắc đẹp nhất của tuổi thanh xuân 💖</h3>
+      </center>
+    </div>
+
+    <form id="rsvp-form" class="invite-form">
+      <input type="text" name="name" placeholder="Tên của bạn" required>
+      <input type="text" name="wish" placeholder="Lời chúc của bạn">
+
+      <select name="join" required>
+        <option value="">-- Bạn có tham dự không? --</option>
+        <option value="Có">Có</option>
+        <option value="Không">Không</option>
+        <option value="Có thể">Có thể</option>
+      </select>
+
+      <button type="submit">GỬI NGAY</button>
+
+      <textarea class="msg-body" rows="4" readonly placeholder="Xem trước lời chúc..."></textarea>
+
+      <div id="rsvp-alert">✅ Đã gửi xác nhận thành công!</div>
+    </form>
+
+  </div>
+
+  <!-- CẢM ƠN -->
+  <div class="thankyou">
+    <h3>💐 Lời cảm ơn 💐</h3>
+    <p>
+      Cảm ơn bạn đã dành thời gian đọc thư mời này.<br>
+      Sự hiện diện của bạn sẽ là một phần ký ức không thể thiếu<br>
+      trong hành trình thanh xuân của tôi ✨
+    </p>
+  </div>
+
+  <footer>
+    © 2026 | Kỉ yếu Trần Duy Quang 💫
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  emailjs.init("IOMchR1oVLh5oZt2c");
+})();
+
+const form = document.getElementById("rsvp-form");
+const preview = document.querySelector(".msg-body");
+const alertBox = document.getElementById("rsvp-alert");
+
+form.addEventListener("input", () => {
+  const name = form.name.value.trim();
+  const wish = form.wish.value.trim();
+  preview.value = (name || wish) ? `💌 ${wish}\n— ${name}` : "";
+});
+
+form.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  emailjs.send(
+    "service_vc37eu2",
+    "template_1b6y0lh",
+    {
+      name: form.name.value,
+      wish: form.wish.value,
+      join: form.join.value
+    }
+  ).then(() => {
+    alertBox.style.display = "block";
+    form.reset();
+    preview.value = "";
+  }).catch(() => {
+    alert("❌ Gửi thất bại, vui lòng thử lại!");
+  });
+});
+</script>
+
+</body>
+</html>
